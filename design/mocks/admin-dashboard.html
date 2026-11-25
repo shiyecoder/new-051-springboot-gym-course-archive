@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>运营看板 · 店长（设计稿）</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 1.08fr 1fr; gap: 11px; height: calc(100vh - 158px); }
+  .grid > .card { display: flex; flex-direction: column; min-height: 0; padding: 12px 14px; }
+  .grid .card-h h2 { font-size: 14px; }
+  .c1 { grid-column: 1; grid-row: 1; } .c2 { grid-column: 2; grid-row: 1; } .c5 { grid-column: 3; grid-row: 1; }
+  .c3 { grid-column: 1; grid-row: 2; } .c4 { grid-column: 2; grid-row: 2; } .c6 { grid-column: 3; grid-row: 2; }
+  .bars { flex: 1; display: flex; align-items: flex-end; gap: 26px; padding: 8px 10px 0; }
+  .bars > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .bars .b { width: 22px; background: var(--brand); border-radius: 5px 5px 0 0; }
+  .bars small { font-size: 11px; color: var(--t3); }
+  .donut { width: 132px; height: 132px; border-radius: 50%; margin: 6px auto; }
+  .d1 { background: conic-gradient(#C8452F 0 35%, #2B3138 35% 60%, #E0A24A 60% 75%, #8C6A4F 75% 90%, #7C8C7A 90%); }
+  .d2 { background: conic-gradient(#E0A24A 0 8%, #3F7A56 8% 94%, #B9B1A7 94% 98%, #C8452F 98%); }
+  .lgd { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-size: 11px; color: var(--t2); }
+  .lgd i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+  .hbars { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 9px; }
+  .hbar { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .hbar .nm { width: 48px; color: var(--t2); }
+  .hbar .bar { height: 13px; border-radius: 0 4px 4px 0; background: var(--brand); }
+  .hbar .vv { color: var(--t2); font-size: 11.5px; }
+  .cols { flex: 1; display: flex; align-items: flex-end; gap: 12px; padding: 0 6px; }
+  .cols > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cols .b { width: 14px; background: var(--steel); border-radius: 4px 4px 0 0; }
+  .cols small { font-size: 10.5px; color: var(--t3); }
+  .today { flex: 1; overflow: hidden; }
+  .trow { display: flex; align-items: center; gap: 7px; padding: 5px 0; border-bottom: 1px dashed #F0EBE4; font-size: 12.5px; }
+  .trow .tm { width: 40px; color: var(--brand); font-weight: 600; }
+  .trow img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+  .trow .nm { flex: 1; }
+  .trow .co { color: var(--t3); font-size: 11.5px; }
+  .chip2 { font-size: 11px; padding: 0 7px; border-radius: 5px; background: var(--accent-l); color: var(--warn); }
+  .chip2.s { background: #EAF2EC; color: var(--ok); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><div class="logo">砺</div><div><b>砺行健身</b><small>私教 · 体测 · 业绩</small></div></div>
+    <nav class="nav">
+      <div class="grp">经营</div>
+      <a class="item on" href="admin-dashboard.html">运营看板</a>
+      <div class="grp">会员档案</div>
+      <a class="item" href="admin-members.html">会员列表</a>
+      <a class="item" href="#">体测记录</a>
+      <div class="grp">课包</div>
+      <a class="item" href="#">课包定价</a>
+      <a class="item" href="#">课包订单 <i class="badge">10</i></a>
+      <div class="grp">约课</div>
+      <a class="item" href="#">约课记录 <i class="badge">4</i></a>
+      <a class="item" href="#">教练排期</a>
+      <a class="item" href="#">课程评价</a>
+      <a class="item" href="#">训练计划 <i class="badge">10</i></a>
+      <a class="item" href="#">公告管理</a>
+      <div class="grp">系统</div>
+      <a class="item" href="#">账号管理</a>
+      <a class="item" href="#">角色管理</a>
+      <a class="item" href="#">操作日志</a>
+    </nav>
+    <div class="me"><img src="../../uploads/seed/avatar/01.jpg" alt=""><div><b>张启明</b><small>店长</small></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h1>运营看板</h1><span class="crumb">/ 店长工作台</span>
+      <span class="sp"></span>
+      <span class="pill">今日 6 节课 · 10 个课包临近到期 · 10 份计划在周期内</span>
+      <span class="muted">2026-11-02 周一</span>
+    </header>
+
+    <div class="content">
+      <div class="kpi">
+        <div class="stat"><div class="k">在练会员</div><div class="v num">20</div><div class="d">本月新增 2 人</div></div>
+        <div class="stat g"><div class="k">有效课包</div><div class="v num">21</div><div class="d">10 个 15 天内到期</div></div>
+        <div class="stat b"><div class="k">今日课程</div><div class="v num">6</div><div class="d">4 节待消课</div></div>
+        <div class="stat o"><div class="k">本月营收</div><div class="v num">6299</div><div class="d">课包销售合计</div></div>
+        <div class="stat p"><div class="k">今日到店</div><div class="v num">2</div><div class="d">已完成课时</div></div>
+        <div class="stat"><div class="k">待续课</div><div class="v num">10</div><div class="d">剩余 ≤3 节或临近到期</div></div>
+      </div>
+
+      <div class="grid">
+        <div class="card c1">
+          <div class="card-h"><h2>近 6 个月营收与新增会员</h2><span class="sp"></span><span class="muted">单位：元 / 人</span></div>
+          <div class="bars">
+            <div><div class="b" style="height:96px"></div><small>06</small></div>
+            <div><div class="b" style="height:150px"></div><small>07</small></div>
+            <div><div class="b" style="height:124px"></div><small>08</small></div>
+            <div><div class="b" style="height:118px"></div><small>09</small></div>
+            <div><div class="b" style="height:34px"></div><small>10</small></div>
+            <div><div class="b" style="height:46px"></div><small>11</small></div>
+          </div>
+        </div>
+        <div class="card c2">
+          <div class="card-h"><h2>会员目标分布</h2></div>
+          <div class="donut d1"></div>
+          <div class="lgd"><span><i style="background:#C8452F"></i>减脂 7</span><span><i style="background:#2B3138"></i>增肌 5</span><span><i style="background:#E0A24A"></i>体态 3</span><span><i style="background:#8C6A4F"></i>塑形 3</span><span><i style="background:#7C8C7A"></i>产后 2</span></div>
+        </div>
+        <div class="card c5">
+          <div class="card-h"><h2>约课状态</h2></div>
+          <div class="donut d2"></div>
+          <div class="lgd"><span><i style="background:#E0A24A"></i>待上 12</span><span><i style="background:#3F7A56"></i>已完成 147</span><span><i style="background:#B9B1A7"></i>已取消 6</span><span><i style="background:#C8452F"></i>爽约 5</span></div>
+        </div>
+        <div class="card c3">
+          <div class="card-h"><h2>教练课时排行</h2><span class="sp"></span><span class="muted">已完成</span></div>
+          <div class="hbars">
+            <div class="hbar"><span class="nm">陈烈</span><span class="bar" style="width:210px"></span><span class="vv">62</span></div>
+            <div class="hbar"><span class="nm">王梓涵</span><span class="bar" style="width:132px"></span><span class="vv">39</span></div>
+            <div class="hbar"><span class="nm">刘畅</span><span class="bar" style="width:64px"></span><span class="vv">19</span></div>
+            <div class="hbar"><span class="nm">赵雪</span><span class="bar" style="width:47px"></span><span class="vv">14</span></div>
+            <div class="hbar"><span class="nm">孙浩</span><span class="bar" style="width:40px"></span><span class="vv">13</span></div>
+          </div>
+        </div>
+        <div class="card c4">
+          <div class="card-h"><h2>到店分布</h2><span class="sp"></span><span class="muted">周一至周日</span></div>
+          <div class="cols">
+            <div><div class="b" style="height:62px"></div><small>一</small></div>
+            <div><div class="b" style="height:52px"></div><small>二</small></div>
+            <div><div class="b" style="height:60px"></div><small>三</small></div>
+            <div><div class="b" style="height:44px"></div><small>四</small></div>
+            <div><div class="b" style="height:50px"></div><small>五</small></div>
+            <div><div class="b" style="height:72px"></div><small>六</small></div>
+            <div><div class="b" style="height:100px"></div><small>日</small></div>
+          </div>
+        </div>
+        <div class="card c6">
+          <div class="card-h"><h2>今日课程表</h2><span class="sp"></span><span class="muted">2026-11-02</span></div>
+          <div class="today">
+            <div class="trow"><span class="tm">10:00</span><img src="../../uploads/seed/avatar/01.jpg"><span class="nm">李慕白</span><span class="co">陈烈</span><span class="chip2 s">已完成</span></div>
+            <div class="trow"><span class="tm">10:00</span><img src="../../uploads/seed/avatar/08.jpg"><span class="nm">刘雨桐</span><span class="co">孙浩</span><span class="chip2 s">已完成</span></div>
+            <div class="trow"><span class="tm">14:00</span><img src="../../uploads/seed/avatar/04.jpg"><span class="nm">林晓彤</span><span class="co">王梓涵</span><span class="chip2">待上</span></div>
+            <div class="trow"><span class="tm">15:00</span><img src="../../uploads/seed/avatar/05.jpg"><span class="nm">周乐怡</span><span class="co">赵雪</span><span class="chip2">待上</span></div>
+            <div class="trow"><span class="tm">19:00</span><img src="../../uploads/seed/avatar/02.jpg"><span class="nm">张子昂</span><span class="co">陈烈</span><span class="chip2">待上</span></div>
+            <div class="trow"><span class="tm">20:00</span><img src="../../uploads/seed/avatar/06.jpg"><span class="nm">冯绍庭</span><span class="co">陈烈</span><span class="chip2">待上</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

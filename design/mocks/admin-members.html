@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>会员列表 · 店长（设计稿）</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+  .filters { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; }
+  .filters .input { height: 34px; border: 1px solid var(--line); border-radius: 9px; padding: 0 12px; display: flex; align-items: center; font-size: 13px; color: var(--t3); background: #fff; min-width: 190px; }
+  .filters .sp { flex: 1; }
+  .who { display: flex; align-items: center; gap: 9px; }
+  .who img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .who b { font-size: 13.5px; font-weight: 500; display: block; }
+  .who small { font-size: 11px; color: var(--t3); }
+  .pager { display: flex; align-items: center; gap: 6px; justify-content: flex-end; margin-top: 12px; font-size: 12.5px; color: var(--t2); }
+  .pager .pg { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; background: #fff; }
+  .pager .pg.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .ops a { margin-right: 10px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><div class="logo">砺</div><div><b>砺行健身</b><small>私教 · 体测 · 业绩</small></div></div>
+    <nav class="nav">
+      <div class="grp">经营</div>
+      <a class="item" href="admin-dashboard.html">运营看板</a>
+      <div class="grp">会员档案</div>
+      <a class="item on" href="admin-members.html">会员列表</a>
+      <a class="item" href="#">体测记录</a>
+      <div class="grp">课包</div>
+      <a class="item" href="#">课包定价</a>
+      <a class="item" href="#">课包订单 <i class="badge">10</i></a>
+      <div class="grp">约课</div>
+      <a class="item" href="#">约课记录 <i class="badge">4</i></a>
+      <a class="item" href="#">教练排期</a>
+      <a class="item" href="#">课程评价</a>
+      <a class="item" href="#">训练计划 <i class="badge">10</i></a>
+      <a class="item" href="#">公告管理</a>
+      <div class="grp">系统</div>
+      <a class="item" href="#">账号管理</a>
+      <a class="item" href="#">角色管理</a>
+      <a class="item" href="#">操作日志</a>
+    </nav>
+    <div class="me"><img src="../../uploads/seed/avatar/01.jpg" alt=""><div><b>张启明</b><small>店长</small></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h1>会员列表</h1><span class="crumb">/ 店长工作台</span>
+      <span class="sp"></span>
+      <span class="pill">今日 6 节课 · 10 个课包临近到期</span>
+      <span class="muted">2026-11-02 周一</span>
+    </header>
+    <div class="content">
+      <div class="filters">
+        <div class="input">姓名 / 手机号 / 会员号</div>
+        <div class="input">训练目标</div>
+        <div class="input">责任教练</div>
+        <div class="input">会员状态</div>
+        <span class="btn primary">查询</span><span class="btn">重置</span>
+        <span class="sp"></span><span class="btn primary">＋ 新增会员</span>
+      </div>
+      <div class="card" style="padding:14px 16px">
+        <table>
+          <thead><tr><th>会员</th><th>手机号</th><th>性别</th><th>训练目标</th><th>身高</th><th>责任教练</th><th>剩余课节</th><th>最近体测</th><th>入会日期</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td><div class="who"><img src="../../uploads/seed/avatar/01.jpg"><div><b>李慕白</b><small>M20260001</small></div></div></td><td>13900000101</td><td>男</td><td><span class="tag">增肌</span></td><td>178 cm</td><td>陈烈</td><td class="num">15</td><td class="num">10-30 · 70.3kg / 29.85%</td><td>2026-04-20</td><td class="ops"><a class="link" href="#">档案</a><a class="link" href="#">编辑</a><a class="link" href="#">删除</a></td></tr>
+            <tr><td><div class="who"><img src="../../uploads/seed/avatar/04.jpg"><div><b>林晓彤</b><small>M20260002</small></div></div></td><td>13900000102</td><td>女</td><td><span class="tag ok">减脂</span></td><td>165 cm</td><td>王梓涵</td><td class="num">13</td><td class="num">10-30 · 54.2kg / 26.2%</td><td>2026-04-28</td><td class="ops"><a class="link" href="#">档案</a><a class="link" href="#">编辑</a><a class="link" href="#">删除</a></td></tr>
+            <tr><td><div class="who"><img src="../../uploads/seed/avatar/07.jpg"><div><b>王一诺</b><small>M20260003</small></div></div></td><td>13900000103</td><td>女</td><td><span class="tag ok">减脂</span></td><td>162 cm</td><td>王梓涵</td><td class="num">20</td><td class="num">10-29 · 56.8kg / 27.8%</td><td>2026-05-11</td><td class="ops"><a class="link" href="#">档案</a><a class="link" href="#">编辑</a><a class="link" href="#">删除</a></td></tr>
+            <tr><td><div class="who"><img src="../../uploads/seed/avatar/02.jpg"><div><b>张子昂</b><small>M20260004</small></div></div></td><td>13900000104</td><td>男</td><td><span class="tag">增肌</span></td><td>182 cm</td><td>陈烈</td><td class="num">18</td><td class="num">10-30 · 75.1kg / 25.9%</td><td>2026-05-18</td><td class="ops"><a class="link" href="#">档案</a><a class="link" href="#">编辑</a><a class="link" href="#">删除</a></td></tr>
+            <tr><td><div class="who"><img src="../../uploads/seed/avatar/05.jpg"><div><b>陈思远</b><small>M20260005</small></div></div></td><td>13900000105</td><td>男</td><td><span class="tag warn">体态矫正</span></td><td>176 cm</td><td>赵雪</td><td class="num">9</td><td class="num">10-28 · 71.6kg / 23.1%</td><td>2026-05-26</td><td class="ops"><a class="link" href="#">档案</a><a class="link" href="#">编辑</a><a class="link" href="#">删除</a></td></tr>
+            <tr><td><div class="who"><img src="../../uploads/seed/avatar/08.jpg"><div><b>刘雨桐</b><small>M20260006</small></div></div></td><td>13900000106</td><td>女</td><td><span class="tag warn">体态矫正</span></td><td>168 cm</td><td>周敏</td><td class="num">12</td><td class="num">10-27 · 58.4kg / 24.6%</td><td>2026-06-05</td><td class="ops"><a class="link" href="#">档案</a><a class="link" href="#">编辑</a><a class="link" href="#">删除</a></td></tr>
+            <tr><td><div class="who"><img src="../../uploads/seed/avatar/03.jpg"><div><b>赵子涵</b><small>M20260007</small></div></div></td><td>13900000107</td><td>女</td><td><span class="tag ok">减脂</span></td><td>163 cm</td><td>王梓涵</td><td class="num">6</td><td class="num">10-30 · 60.1kg / 28.3%</td><td>2026-06-13</td><td class="ops"><a class="link" href="#">档案</a><a class="link" href="#">编辑</a><a class="link" href="#">删除</a></td></tr>
+            <tr><td><div class="who"><img src="../../uploads/seed/avatar/06.jpg"><div><b>孙嘉禾</b><small>M20260008</small></div></div></td><td>13900000108</td><td>男</td><td><span class="tag">塑形</span></td><td>175 cm</td><td>王梓涵</td><td class="num">22</td><td class="num">10-29 · 68.7kg / 21.5%</td><td>2026-06-20</td><td class="ops"><a class="link" href="#">档案</a><a class="link" href="#">编辑</a><a class="link" href="#">删除</a></td></tr>
+          </tbody>
+        </table>
+        <div class="pager"><span>共 20 位会员</span><span style="flex:1"></span><span class="btn" style="padding:3px 10px">10 条/页</span><span class="pg on">1</span><span class="pg">2</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

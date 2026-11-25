@@ -1,0 +1,33 @@
+{
+  "no": "051",
+  "lane": 3,
+  "name": "基于SpringBoot+Vue的健身房私教课程与体测档案系统",
+  "startedAt": "2026-11-02",
+  "ports": { "backend": 8082, "frontend": 5172 },
+  "db": "new_051",
+  "stages": {
+    "design": "done",
+    "build": "done",
+    "verify": "done",
+    "record": "done"
+  },
+  "counts": {
+    "tables": 16,
+    "endpoints": 93,
+    "views": 31,
+    "seedImages": 20,
+    "designPages": 6,
+    "shots": 35,
+    "videoSeconds": 198
+  },
+  "notes": [
+    "design：6 张 HTML mock（登录/看板/会员/私教工作台/门户首页/约课）+ icons.svg 30 图 + design-system.md + components.md + pages 6 张设计稿",
+    "build：16 表 93 接口 31 视图；后端 mvn package 通过；前端 npm run build 通过；种子 15 账号 / 20 会员 / 70 体测 / 24 课包 / 170 约课 / 288 档期 / 16 评价",
+    "后端 jar 必须从 build/NEW-051 根目录起（app.upload-dir=./uploads），否则 /uploads 全 404",
+    "verify：35 张截图 0 控制台错误；课包过期 400、续费累加课时、同教练同时段冲突三条规则实测通过",
+    "record：录屏 38 步全过 0 警告，1170 帧 @5.9fps，demo.mp4 = 3 分 18 秒 / 1920×1080 / 30fps / H.264 / 无音轨 / 8.1MB",
+    "抓帧坑：CDP screencast 在 headless 只 0.7fps；改固定间隔 screenshot 后，必须先把页面从 about:blank 导航走，且整页 goto 期间暂停抓帧，否则 captureScreenshot 会永久挂住",
+    "登录页按钮文案是「进入训练场」，录屏脚本按「登录」搜不到元素",
+    "录屏期间 8082 被别的作业抢走导致会员段全卡在登录页；vite.config 加了 API_TARGET 环境变量覆盖（默认仍是 8082），临时指到 8092 重录"
+  ]
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>会员门户 · 首页（设计稿）</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+  .pnav .logo { width: 30px; height: 30px; border-radius: 9px; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 13px; }
+  .hero .kicker { font-size: 12px; letter-spacing: 2px; color: #F0B7A9; margin-bottom: 10px; }
+  .hero .cta { display: flex; gap: 12px; margin-top: 18px; }
+  .hero .cta .btn { border-color: rgba(255,255,255,.4); background: transparent; color: #fff; }
+  .hero .cta .btn.primary { background: var(--brand); border-color: var(--brand); }
+  .hero .kpis { display: flex; gap: 40px; margin-top: 26px; }
+  .hero .kpis b { font-size: 24px; display: block; }
+  .hero .kpis small { font-size: 12px; color: rgba(255,255,255,.6); }
+  .coaches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .coach { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--sh); }
+  .coach img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+  .coach .bd { padding: 11px 13px 13px; }
+  .coach .cn { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 14.5px; }
+  .coach .sc { font-size: 12px; color: var(--warn); }
+  .coach .sp { font-size: 12.5px; color: var(--t2); margin-top: 3px; }
+  .coach .mt { font-size: 11.5px; color: var(--t3); margin-top: 4px; }
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .pack { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--sh); }
+  .pack img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .pack .bd { padding: 12px 14px 14px; }
+  .pack .pn { display: flex; align-items: center; justify-content: space-between; }
+  .pack .pn b { font-size: 15px; }
+  .pack .pr { font-size: 19px; color: var(--brand); font-weight: 600; margin-top: 8px; }
+  .pack .pd { font-size: 12px; color: var(--t3); }
+</style>
+</head>
+<body>
+<nav class="pnav">
+  <div class="logo">砺</div><b>砺行健身</b>
+  <a class="lk on" href="portal-home.html">首页</a>
+  <a class="lk" href="#">私教团队</a>
+  <a class="lk" href="#">课包商城</a>
+  <a class="lk" href="portal-booking.html">约课</a>
+  <a class="lk" href="#">体测档案</a>
+  <span class="sp"></span>
+  <a class="lk" href="#">我的课包</a>
+  <a class="lk" href="#">我的课程</a>
+  <a class="lk" href="login.html">李慕白</a>
+</nav>
+
+<section class="hero">
+  <img src="../../uploads/seed/venue/01.jpg" alt="场馆">
+  <div class="mask"></div>
+  <div class="inner">
+    <div class="kicker">一对一私教 · 4 周复测 · 数据驱动</div>
+    <h1>练得对不对<br>体测说了算</h1>
+    <p>每节课记录负荷，每 4 周复测一次体成分与围度。教练按你的数据改计划，续课之前先看成果。</p>
+    <div class="cta"><span class="btn primary">看课包与价格 →</span><a class="btn" href="portal-booking.html">直接约一节课</a></div>
+    <div class="kpis">
+      <div><b class="num">20</b><small>在练会员</small></div>
+      <div><b class="num">6</b><small>持证私教</small></div>
+      <div><b class="num">147</b><small>已消课时</small></div>
+      <div><b class="num">4.7</b><small>会员评分</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="pwrap">
+  <div class="sec-h"><h2>私教团队</h2><span class="sub">按擅长方向挑选，档期实时可约</span></div>
+  <div class="coaches">
+    <div class="coach"><img src="../../uploads/seed/avatar/02.jpg"><div class="bd"><div class="cn">陈烈<span class="sc">☆ 5.0</span></div><div class="sp">增肌 · 力量举</div><div class="mt">22 个空档 · 已带 5 人</div></div></div>
+    <div class="coach"><img src="../../uploads/seed/avatar/03.jpg"><div class="bd"><div class="cn">王梓涵<span class="sc">☆ 4.5</span></div><div class="sp">减脂 · 体态</div><div class="mt">21 个空档 · 已带 5 人</div></div></div>
+    <div class="coach"><img src="../../uploads/seed/avatar/04.jpg"><div class="bd"><div class="cn">刘畅<span class="sc">☆ 5.0</span></div><div class="sp">减脂 · 体能</div><div class="mt">23 个空档 · 已带 3 人</div></div></div>
+    <div class="coach"><img src="../../uploads/seed/avatar/05.jpg"><div class="bd"><div class="cn">赵雪<span class="sc">☆ 5.0</span></div><div class="sp">体态矫正 · 产后</div><div class="mt">24 个空档 · 已带 3 人</div></div></div>
+  </div>
+
+  <div class="sec-h"><h2>热门课包</h2><span class="sub">按节数定价，有效期内在系统随时约课</span></div>
+  <div class="packs">
+    <div class="pack"><img src="../../uploads/seed/package/02.jpg"><div class="bd"><div class="pn"><b>减脂塑形 12 节</b><span class="tag warn">12 节课 3 个月</span></div><div class="pd" style="margin-top:6px">热量缺口 + 力量维持，每 4 周复测一次</div><div class="pr">¥3600</div><div class="pd">单节 ¥300 · 12 节 · 有效期 90 天</div></div></div>
+    <div class="pack"><img src="../../uploads/seed/package/03.jpg"><div class="bd"><div class="pn"><b>增肌强化 24 节</b><span class="tag">分化训练 6 个月</span></div><div class="pd" style="margin-top:6px">推拉腿三分化，教练跟组保护，含营养方案</div><div class="pr">¥6480</div><div class="pd">单节 ¥270 · 24 节 · 有效期 180 天</div></div></div>
+    <div class="pack"><img src="../../uploads/seed/package/05.jpg"><div class="bd"><div class="pn"><b>体态矫正 20 节</b><span class="tag ok">圆肩驼背改善</span></div><div class="pd" style="margin-top:6px">FMS 筛查后制定松解 + 激活 + 整合方案</div><div class="pr">¥5600</div><div class="pd">单节 ¥280 · 20 节 · 有效期 150 天</div></div></div>
+  </div>
+</div>
+</body>
+</html>

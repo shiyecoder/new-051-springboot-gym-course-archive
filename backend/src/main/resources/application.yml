@@ -1,0 +1,60 @@
+server:
+  port: 8082
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: gym-fit
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/new_051?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 210MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+app:
+  # 种子图与用户上传都放在项目根的 uploads/，所以 jar 要从 build/NEW-051 目录启动，
+  # 否则相对路径会指到 backend/uploads 导致全站图片 404：
+  #   cd build/NEW-051 && java -jar backend/target/gym-fit.jar --server.port=8082
+  upload-dir: ./uploads
+  # 品牌名，登录页与页脚展示
+  gym-name: 砺行健身
+  # 提前多少小时取消不扣课（需求文档 3.4 第 2 条）
+  cancel-free-hours: 4
+  # 课包到期前多少天提醒续课（需求文档 1.4 第 6 条）
+  renew-remind-days: 15
+  jwt:
+    secret: gym-fit-new-051-jwt-secret-key-please-change-in-production-2026
+    expire-seconds: 86400
+
+logging:
+  level:
+    root: INFO
+    com.gym.fit: INFO
+  file:
+    name: logs/app.log

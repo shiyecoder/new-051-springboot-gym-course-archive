@@ -1,0 +1,80 @@
+/* 砺行健身 · 设计稿公共样式（与实现同一套 token，见 design-system.md） */
+:root {
+  --brand: #C8452F; --brand-d: #A53522; --brand-l: #FBEAE5;
+  --steel: #2B3138; --steel-l: #EEF0F2;
+  --accent: #E0A24A; --accent-l: #FCF3E4;
+  --bg: #F6F4F0; --card: #fff; --line: #E5E0D9;
+  --t1: #191C20; --t2: #5B6169; --t3: #93999F;
+  --ok: #3F7A56; --warn: #C1772F; --danger: #B23A2C; --info: #4A6E85;
+  --sh: 0 2px 10px rgba(35, 38, 43, .06);
+  --sh2: 0 14px 30px rgba(35, 38, 43, .13);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--t1); font-size: 14px; line-height: 1.65;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--t3); font-size: 12px; }
+.card { background: var(--card); border-radius: 14px; box-shadow: var(--sh); padding: 18px; }
+.card-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.card-h h2 { font-size: 15px; font-weight: 600; }
+.card-h .sp { flex: 1; }
+.shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.side { background: linear-gradient(180deg, #23272E, #171A1F); color: #E8E9EB; padding: 18px 0 10px; }
+.side.coach { background: linear-gradient(180deg, #3A3229, #241F19); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 18px 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.brand .logo { width: 34px; height: 34px; border-radius: 10px; background: var(--brand); display: grid; place-items: center; color: #fff; font-weight: 700; }
+.side.coach .brand .logo { background: #C08A3E; }
+.brand b { font-size: 14px; display: block; }
+.brand small { font-size: 10.5px; color: #9AA0A8; }
+.nav { padding: 10px; }
+.grp { font-size: 10.5px; letter-spacing: 1px; color: #7E858E; padding: 12px 12px 5px; }
+.item { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 9px; color: #C3C7CE; font-size: 13.5px; }
+.item.on { background: var(--brand); color: #fff; }
+.side.coach .item.on { background: #A9762F; }
+.item .badge { margin-left: auto; background: rgba(255,255,255,.22); font-size: 11px; font-style: normal; padding: 0 6px; border-radius: 99px; }
+.me { margin-top: 24px; padding: 13px 16px 4px; border-top: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; gap: 10px; }
+.me img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.me b { font-size: 13px; font-weight: 500; display: block; }
+.me small { font-size: 11px; color: #9AA0A8; }
+.main { display: flex; flex-direction: column; }
+.top { height: 58px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 20px; }
+.top h1 { font-size: 16.5px; font-weight: 600; }
+.top .crumb { color: var(--t3); font-size: 12.5px; }
+.top .sp { flex: 1; }
+.pill { font-size: 12.5px; color: var(--brand); background: var(--brand-l); border-radius: 99px; padding: 4px 11px; }
+.content { padding: 14px 16px 18px; }
+.kpi { display: grid; grid-template-columns: repeat(6, 1fr); gap: 11px; margin-bottom: 12px; }
+.stat { background: #fff; border-radius: 13px; box-shadow: var(--sh); padding: 10px 13px; border-left: 4px solid var(--brand); height: 78px; display: flex; flex-direction: column; justify-content: center; }
+.stat.g { border-color: var(--ok); } .stat.b { border-color: var(--info); }
+.stat.p { border-color: var(--steel); } .stat.o { border-color: var(--accent); }
+.stat .k { font-size: 12px; color: var(--t2); }
+.stat .v { font-size: 22px; font-weight: 600; line-height: 1.15; }
+.stat .d { font-size: 11px; color: var(--t3); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--t2); font-weight: 600; background: #F5F2ED; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid #F1ECE5; }
+tbody tr:hover td { background: #FCFAF7; }
+.tag { font-size: 11.5px; padding: 1px 8px; border-radius: 6px; background: var(--steel-l); color: var(--t2); }
+.tag.ok { background: #EAF2EC; color: var(--ok); }
+.tag.warn { background: var(--accent-l); color: var(--warn); }
+.tag.bad { background: var(--brand-l); color: var(--brand-d); }
+.btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 9px; padding: 7px 14px; font-size: 13px; border: 1px solid var(--line); background: #fff; }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.link { color: var(--brand); font-size: 12.5px; }
+.pnav { height: 58px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 26px; padding: 0 40px; }
+.pnav b { font-size: 15px; }
+.pnav .lk { font-size: 13.5px; color: var(--t2); }
+.pnav .lk.on { color: var(--brand); font-weight: 600; }
+.pnav .sp { flex: 1; }
+.pwrap { max-width: 1180px; margin: 0 auto; padding: 22px 0 30px; }
+.sec-h { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 12px; }
+.sec-h h2 { font-size: 18px; font-weight: 600; }
+.sec-h .sub { font-size: 12.5px; color: var(--t3); }
+.hero { position: relative; height: 300px; overflow: hidden; color: #fff; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .mask { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,14,17,.92), rgba(12,14,17,.35)); }
+.hero .inner { position: relative; max-width: 1180px; margin: 0 auto; padding-top: 46px; }
+.hero h1 { font-size: 38px; line-height: 1.25; }
+.hero p { max-width: 460px; color: rgba(255,255,255,.78); font-size: 13.5px; }

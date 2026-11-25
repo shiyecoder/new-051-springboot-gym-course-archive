@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>今日工作台 · 私教（设计稿）</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; height: calc(100vh - 158px); }
+  .grid > .card { display: flex; flex-direction: column; min-height: 0; }
+  .crow { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+  .crow img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+  .crow .tm b { font-size: 16px; color: #A9762F; display: block; }
+  .crow .tm small { font-size: 11px; color: var(--t3); }
+  .crow .who { flex: 1; min-width: 0; }
+  .crow .who b { display: block; font-weight: 500; }
+  .crow .who small { color: var(--t3); font-size: 12px; }
+  .mrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .mrow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+  .mrow .mi { flex: 1; }
+  .mrow .mi b { display: block; font-weight: 500; font-size: 13.5px; }
+  .mrow .mi small { color: var(--t3); font-size: 11.5px; }
+  .mrow .wgt { font-size: 13px; color: var(--steel); }
+  .side.coach .pill { color: #A9762F; background: var(--accent-l); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side coach">
+    <div class="brand"><div class="logo">砺</div><div><b>私教工作台</b><small>档期 · 上课 · 计划</small></div></div>
+    <nav class="nav">
+      <a class="item on" href="coach-workbench.html">今日工作台</a>
+      <a class="item" href="#">我的档期</a>
+      <a class="item" href="#">我的课程 <i class="badge">2</i></a>
+      <a class="item" href="#">我的会员</a>
+      <a class="item" href="#">训练计划</a>
+    </nav>
+    <div class="me"><img src="../../uploads/seed/avatar/02.jpg" alt=""><div><b>陈烈</b><small>私教</small></div></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <h1>今日工作台</h1><span class="crumb">/ 私教工作台</span>
+      <span class="sp"></span>
+      <span class="pill">今日 3 节课 · 2 人待消课</span>
+      <span class="muted">2026-11-02 周一</span>
+    </header>
+    <div class="content">
+      <div class="kpi">
+        <div class="stat"><div class="k">今日课程</div><div class="v num">3</div><div class="d">共 3 节</div></div>
+        <div class="stat o"><div class="k">待消课</div><div class="v num">2</div><div class="d">上完课记得确认</div></div>
+        <div class="stat g"><div class="k">本月已消课</div><div class="v num">6</div><div class="d">节</div></div>
+        <div class="stat b"><div class="k">我的会员</div><div class="v num">5</div><div class="d">在练人数</div></div>
+        <div class="stat p"><div class="k">课程评分</div><div class="v num">5.0</div><div class="d">会员评价均分</div></div>
+        <div class="stat"><div class="k">进行中计划</div><div class="v num">5</div><div class="d">份</div></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-h"><h2>今日课程</h2><span class="sp"></span><span class="muted">11 月 2 日 周一</span></div>
+          <div class="crow">
+            <div class="tm"><b>10:00</b><small>60 分钟</small></div>
+            <img src="../../uploads/seed/avatar/01.jpg">
+            <div class="who"><b>李慕白</b><small>增肌 · PKG20260001 · 剩 15 节</small></div>
+            <span class="tag ok">已完成</span><span class="btn" style="opacity:.5">已消课</span>
+          </div>
+          <div class="crow">
+            <div class="tm"><b>19:00</b><small>60 分钟</small></div>
+            <img src="../../uploads/seed/avatar/02.jpg">
+            <div class="who"><b>张子昂</b><small>增肌 · PKG20260004 · 剩 18 节</small></div>
+            <span class="tag warn">待上</span><span class="btn primary">确认消课</span>
+          </div>
+          <div class="crow">
+            <div class="tm"><b>20:00</b><small>60 分钟</small></div>
+            <img src="../../uploads/seed/avatar/06.jpg">
+            <div class="who"><b>冯绍庭</b><small>增肌 · PKG20260012 · 剩 48 节</small></div>
+            <span class="tag warn">待上</span><span class="btn primary">确认消课</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>我的会员</h2><span class="sp"></span><a class="link" href="#">全部 →</a></div>
+          <div class="mrow"><img src="../../uploads/seed/avatar/07.jpg"><div class="mi"><b>高志远</b><small>增肌 · 剩 40 节 · 最近体测 2026-11-01</small></div><span class="wgt num">73.3kg</span></div>
+          <div class="mrow"><img src="../../uploads/seed/avatar/03.jpg"><div class="mi"><b>沈亦凡</b><small>增肌 · 剩 10 节 · 最近体测 2026-10-30</small></div><span class="wgt num">67.8kg</span></div>
+          <div class="mrow"><img src="../../uploads/seed/avatar/06.jpg"><div class="mi"><b>冯绍庭</b><small>增肌 · 剩 48 节 · 最近体测 2026-10-30</small></div><span class="wgt num">71.9kg</span></div>
+          <div class="mrow"><img src="../../uploads/seed/avatar/02.jpg"><div class="mi"><b>张子昂</b><small>增肌 · 剩 18 节 · 最近体测 2026-10-30</small></div><span class="wgt num">75.1kg</span></div>
+          <div class="mrow"><img src="../../uploads/seed/avatar/01.jpg"><div class="mi"><b>李慕白</b><small>增肌 · 剩 20 节 · 最近体测 2026-10-30</small></div><span class="wgt num">70.3kg</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

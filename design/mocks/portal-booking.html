@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>约课 · 会员（设计稿）</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+  .pnav .logo { width: 30px; height: 30px; border-radius: 9px; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 13px; }
+  .steps { display: flex; align-items: center; gap: 14px; margin: 4px 0 16px; }
+  .step { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--t3); }
+  .step .no { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 12px; }
+  .step.on { color: var(--t1); font-weight: 600; }
+  .step.on .no { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .steps .ln { flex: 1; height: 1px; background: var(--line); }
+  .cgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ccard { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--sh); }
+  .ccard.on { box-shadow: 0 0 0 2px var(--brand) inset, var(--sh2); }
+  .ccard img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .ccard .bd { padding: 10px 12px 12px; }
+  .ccard .cn { display: flex; justify-content: space-between; font-weight: 600; }
+  .ccard .mt { font-size: 11.5px; color: var(--t3); margin-top: 3px; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .slot { border: 1px solid var(--line); border-radius: 9px; padding: 8px 0; text-align: center; font-size: 13px; background: #fff; }
+  .slot.on { background: var(--brand-l); border-color: var(--brand); color: var(--brand-d); font-weight: 600; }
+  .slot.off { background: #F7F5F2; color: #C3C6CB; }
+  .warnbox { background: var(--accent-l); color: var(--warn); font-size: 12.5px; border-radius: 9px; padding: 8px 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<nav class="pnav">
+  <div class="logo">砺</div><b>砺行健身</b>
+  <a class="lk" href="portal-home.html">首页</a>
+  <a class="lk" href="#">私教团队</a>
+  <a class="lk" href="#">课包商城</a>
+  <a class="lk on" href="portal-booking.html">约课</a>
+  <a class="lk" href="#">体测档案</a>
+  <span class="sp"></span>
+  <a class="lk" href="#">我的课程</a>
+  <a class="lk" href="login.html">李慕白</a>
+</nav>
+
+<div class="pwrap">
+  <div class="sec-h"><h2>约课</h2><span class="sub">先选教练，再挑档期，最后确认用哪个课包</span></div>
+  <div class="steps">
+    <div class="step on"><span class="no">1</span>选教练</div><i class="ln"></i>
+    <div class="step"><span class="no">2</span>选时段</div><i class="ln"></i>
+    <div class="step"><span class="no">3</span>确认课包</div>
+  </div>
+
+  <div class="cgrid">
+    <div class="ccard on"><img src="../../uploads/seed/avatar/02.jpg"><div class="bd"><div class="cn">陈烈<span style="font-size:12px;color:var(--warn)">☆ 5.0</span></div><div class="mt">擅长增肌 · 空档 22</div></div></div>
+    <div class="ccard"><img src="../../uploads/seed/avatar/03.jpg"><div class="bd"><div class="cn">王梓涵<span style="font-size:12px;color:var(--warn)">☆ 4.5</span></div><div class="mt">擅长减脂 · 空档 21</div></div></div>
+    <div class="ccard"><img src="../../uploads/seed/avatar/04.jpg"><div class="bd"><div class="cn">刘畅<span style="font-size:12px;color:var(--warn)">☆ 5</span></div><div class="mt">擅长减脂 · 空档 23</div></div></div>
+    <div class="ccard"><img src="../../uploads/seed/avatar/05.jpg"><div class="bd"><div class="cn">赵雪<span style="font-size:12px;color:var(--warn)">☆ 5</span></div><div class="mt">擅长体态矫正 · 空档 24</div></div></div>
+  </div>
+
+  <div class="sec-h"><h2>陈烈 的可约时段</h2><span class="sub">每节 60 分钟，同一时段只能约一名会员</span></div>
+  <div class="card" style="padding:14px 16px">
+    <div class="muted" style="margin-bottom:8px">11 月 3 日 周二</div>
+    <div class="slots">
+      <div class="slot on">09:00</div><div class="slot">14:00</div><div class="slot off">19:00 已约</div><div class="slot">20:00</div>
+    </div>
+    <div class="muted" style="margin:14px 0 8px">11 月 4 日 周三</div>
+    <div class="slots">
+      <div class="slot">09:00</div><div class="slot off">14:00 已约</div><div class="slot">19:00</div><div class="slot">20:00</div>
+    </div>
+    <div class="warnbox">提前 4 小时以上取消不扣课时；不足 4 小时取消视为爽约，照扣 1 节。课包过期后不可约课，续费即可激活。</div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><span class="btn">上一步</span><span class="btn primary">确认约课</span></div>
+  </div>
+</div>
+</body>
+</html>
